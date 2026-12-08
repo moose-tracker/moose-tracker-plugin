@@ -60,3 +60,9 @@ Stages: plan, write, light analysis loop, one deep analysis, fix; then the share
 
 - Light analysis, song(analyze:true): no audio, instant, free. Suited to every edit while writing. Each light reply ends with a next step: fix the flagged items, or deep analysis when light analysis is clean.
 - Deep analysis, song(analyze:true, deep:true): an analysis-only render with no audio file. Suited to once or twice when the song is nearly done, and to compare versions. Counts half the song's seconds against the render quota. Each deep reply ends with a next step: fix the flagged items, or keep the song as it is (the share link plays it; render produces files for embedding).
+
+## License
+
+The files in this repository (the plugin manifests, skill text, MCP connection files, docs, Dockerfile and the `moosetracker-mcp` stdio bridge) are MIT-licensed: see `LICENSE`. The Moose Tracker service, web app and engine are proprietary and are not covered by the MIT license, and neither are the Moose Tracker name and logo: see `NOTICE`.
+
+The `Dockerfile` runs the stdio bridge (`node packages/moosetracker-mcp/bin/moosetracker-mcp.js`), which connects to the hosted server at `https://mcp.moosetracker.app/mcp` and needs no API key: `docker build -t moosetracker-mcp . && docker run -i --rm moosetracker-mcp`.

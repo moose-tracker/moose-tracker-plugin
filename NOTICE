@@ -1,0 +1,24 @@
+Moose Tracker plugin and MCP bridge
+Copyright (c) 2026 Kurtis Alexander
+
+What the MIT license covers
+The MIT license in LICENSE covers only the files in this repository: the
+plugin manifests, the skill text, the MCP connection files, the README and
+other docs, the Dockerfile, glama.json, and the moosetracker-mcp stdio bridge
+in packages/moosetracker-mcp.
+
+What it does not cover
+- The Moose Tracker service, web app, engine, MCP server and everything they
+  produce or serve (https://moosetracker.app and https://mcp.moosetracker.app)
+  are proprietary. They are not part of this repository and are not licensed
+  by LICENSE. Use of the service is governed by
+  https://moosetracker.app/terms.html and
+  https://moosetracker.app/acceptable-use.html.
+- The Moose Tracker name and logo, including the files in assets/, are
+  trademarks of Kurtis Alexander and are not licensed by LICENSE. They may be
+  used only to identify this plugin and the service, as described in the Terms.
+
+Third-party software
+The bridge can run homr (AGPL-3.0) as a separate, unmodified program fetched
+by uv on the user's computer. No homr code is included in this repository.
+See https://moosetracker.app/licenses.html.
