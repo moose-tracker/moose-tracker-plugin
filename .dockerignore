@@ -1,0 +1,9 @@
+.git
+node_modules
+**/node_modules
+secrets
+.env*
+*.pem
+*.key
+assets
+skills
