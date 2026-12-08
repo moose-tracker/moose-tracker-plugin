@@ -93,6 +93,15 @@ test("npm pack includes the bridge, license and README, and no secrets", () => {
   assert.ok(!files.some(f => /secret|token|\.env/i.test(f)), `secrets in pack: ${joined}`);
 });
 
+test("npm pack includes every local file the bridge imports (a missing one stops it starting)", () => {
+  const report = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json"], { cwd: root, encoding: "utf8" }));
+  const files = (report[0]?.files || report.files || []).map(f => f.path || f);
+  const imported = new Set();
+  for (const f of files.filter(f => /^bin\/.*\.js$/.test(f))) for (const m of readFileSync(join(root, f), "utf8").matchAll(/from "\.\/([\w.-]+)"/g)) imported.add(m[1]);
+  assert.ok(imported.has("song-upload.js") && imported.has("omr-local.js"), `expected imports not found: ${[...imported]}`);
+  for (const name of imported) assert.ok(files.includes(`bin/${name}`), `bin/${name} is imported by the bridge but missing from the package`);
+});
+
 test("a local MCP client lists the tools through the bridge", async () => {
   const mock = await startMock();
   const child = spawn(process.execPath, [bin, "--url", mock.url], { stdio: ["pipe", "pipe", "pipe"] });

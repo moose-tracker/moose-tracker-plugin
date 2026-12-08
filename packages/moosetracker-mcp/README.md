@@ -31,9 +31,13 @@ npx moosetracker-mcp
 
 Optional: set `MOOSETRACKER_MCP_URL` to a different MCP URL (for tests or a staging host). The default is the live server above.
 
-A share link from the `song` tool plays the song in the browser and does not need a render. Use `render` or `sfx` when you want audio files to embed in a game, an app, a presentation or a video.
+A share link from the `song` tool plays the song in the browser and does not need a render. Use `render` or `sfx` when you want audio files to embed in a game, an app, a presentation or a video. `render(ref, singalong)` makes a 360p WebM of a sung song (the words and a hopping moose). The server video is WebM only. In the web app, Singalong makes the same picture on your computer, as WebM or MP4, at 360p, 720p or 1080p, and uploads nothing.
 
 More setup, including adding the remote URL directly in clients that support Streamable HTTP, is at https://moosetracker.app/ai.
+
+## Long songs from a file
+
+A full arrangement is too long for an assistant to send as text in one tool call. With this package, `convert` with `from: "mtl"` or `from: "mtk"` and a file `path` (the full path of the song file on this computer, no `input`) uploads the file for you: the bridge asks the server for a one-time upload address, sends the file there with one PUT, and then calls `convert` again with the upload id. The song's bytes never pass through the assistant, and the path stays on this computer. MTL files go up to 1 MB and `.mtk` files to 3 MB. The upload id then works as `ref` in `song`, `render` and `present` for 2 hours, and as `upload` in `convert` (for a share link, MIDI, MusicXML and the rest). The file is sent only to a `moosetracker.app` address or to the server set with `MOOSETRACKER_MCP_URL` or `--url`. Assistants that can run a shell can do the same with `curl -T` on the address `convert` returns when it is called with no `input`.
 
 ## Sheet music from photos
 

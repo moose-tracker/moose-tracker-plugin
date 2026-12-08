@@ -8,6 +8,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { stdin, stdout, stderr } from "node:process";
 import { isLocalPhoto, photoLocally } from "./omr-local.js";
+import { isLocalSong, songLocally } from "./song-upload.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const pkg = JSON.parse(readFileSync(join(here, "../package.json"), "utf8"));
@@ -72,7 +73,8 @@ async function forward(msg) {
 async function onMessage(msg) {
   try {
     // KUR-333: a sheet-music photo given as a path, base64 or upload job is read here with homr (the user's own uv), then imported by the server
-    const replies = isLocalPhoto(msg) ? [await photoLocally(msg, forward)] : await forward(msg);
+    // a song file given as a path (convert from mtl or mtk) is uploaded from here, so a long song never goes through the model
+    const replies = isLocalPhoto(msg) ? [await photoLocally(msg, forward)] : isLocalSong(msg) ? [await songLocally(msg, forward, url)] : await forward(msg);
     for (const r of replies) writeMessage(r);
   } catch (e) {
     if (msg && msg.id !== undefined) {
