@@ -9,7 +9,6 @@
     "url": "https://moosetracker.app/"
   },
   "homepage": "https://moosetracker.app/ai",
-  "privacyPolicyUrl": "https://moosetracker.app/privacy.html",
   "repository": "https://github.com/moose-tracker/moose-tracker-plugin",
   "license": "MIT",
   "keywords": [

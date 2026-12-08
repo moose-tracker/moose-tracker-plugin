@@ -3,9 +3,9 @@ Copyright (c) 2026 Kurtis Alexander
 
 What the MIT license covers
 The MIT license in LICENSE covers only the files in this repository: the
-plugin manifests, the skill text, the MCP connection files, the README and
-other docs, the Dockerfile, glama.json, and the moosetracker-mcp stdio bridge
-in packages/moosetracker-mcp.
+plugin in plugin/moose-tracker (manifests, skill text, MCP connection file,
+README), the other docs, and the moosetracker-mcp stdio bridge in
+packages/moosetracker-mcp.
 
 What it does not cover
 - The Moose Tracker service, web app, engine, MCP server and everything they
@@ -14,8 +14,9 @@ What it does not cover
   by LICENSE. Use of the service is governed by
   https://moosetracker.app/terms.html and
   https://moosetracker.app/acceptable-use.html.
-- The Moose Tracker name and logo, including the files in assets/, are
-  trademarks of Kurtis Alexander and are not licensed by LICENSE. They may be
+- The Moose Tracker name and logo, including the logo files in this
+  repository, are trademarks of Kurtis Alexander and are not licensed by
+  LICENSE. They may be
   used only to identify this plugin and the service, as described in the Terms.
 
 Third-party software
