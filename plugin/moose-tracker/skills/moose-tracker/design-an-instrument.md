@@ -24,7 +24,7 @@ Compare several versions at once: send up to 16 items in one call, each with its
 
 The reply has `instruments` (item name to the final line, with out-of-range values already clamped) and `warnings`. Each warning says what is wrong and the fix. Typical ones:
 - a value outside its range (it is clamped; use the stated value);
-- clashing settings (a high-pass at or above the low-pass cutoff, oscillator-2 settings with `wave2=off`, unison settings with `uni=1`, a filter envelope when the cutoff is already at 100);
+- clashing values (a high-pass at or above the low-pass cutoff, oscillator-2 values with `wave2=off`, unison values with `uni=1`, a filter envelope when the cutoff is already at 100);
 - inaudible or overloaded sound (`vol=0`, `cutoff` near 1, very high `drive` with high `vol`, very high `reso`), and measured problems after the render (nearly inaudible, clipped samples, squashed, slow start).
 
 Unknown field names and wrong types are errors and nothing is rendered; the error suggests the nearest real name.

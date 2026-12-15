@@ -3,7 +3,7 @@
 For a brief like "make satisfying, app-specific sounds for this UI". Recipes are starting points, not a ceiling. Aim for one request, one render and at most one targeted revision.
 
 1. **Read the guidance once.** `describe(topic="sfx")` has a worked example, the pairs idea and what each parameter does. Skip other topics unless you need them.
-2. **Choose a palette and a few purposeful settings.** One `style` for the whole set (for example `clean`). For each interaction pick a recipe and set only what expresses its purpose:
+2. **Choose a palette and a few purposeful choices.** One `style` for the whole set (for example `clean`). For each interaction pick a recipe and set only what expresses its purpose:
    - `spec.pitch` -24..24 semitones (12 = octave; lower is heavier, higher lighter)
    - `spec.bright` -50..50 (dull to bright)
    - `dur` seconds (short is snappy)
@@ -24,4 +24,4 @@ Example (a coherent button set):
  {"name":"warning","recipe":"hit","spec":{"pitch":-7,"bright":-10}}]}
 ```
 
-Honest labels: the synthesizer is deterministic, so the same settings make the same sound for anyone. A seed is reproducibility, not exclusivity. Never describe a result as unique to the user.
+Honest labels: the synthesizer is deterministic, so the same values make the same sound for anyone. A seed is reproducibility, not exclusivity. Never describe a result as unique to the user.
