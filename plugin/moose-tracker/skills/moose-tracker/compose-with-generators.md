@@ -12,7 +12,7 @@ Use this when the user wants a whole piece (a game loop, a blues, a waltz, a mar
 song { compose: {
   name: "Blue Hour", bpm: 84, form: "blues12", key: "E", groove: "shuffle",
   parts: [ { id: "bass", gen: "bass.walking", oct: 2 },
-           { id: "keys", gen: "acc.stabs", inst: "@arp", opt: { voicing: "shell" } },
+           { id: "keys", gen: "acc.stabs", inst: "@arp" },
            { id: "kit",  gen: "drum.shuffle", opt: { fill: "snare" } } ],
   clips: [ { part: "lead", notes: "1 . 3 . 5 . 6 . b7 . . . . . . .", domain: "degree", unit: "8th", at: 1 } ] } }
 ```
