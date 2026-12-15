@@ -11,7 +11,6 @@
   "homepage": "https://moosetracker.app/ai",
   "repository": "https://github.com/moose-tracker/moose-tracker-plugin",
   "license": "MIT",
-  "icon": ".claude-plugin/icon.png",
   "privacyPolicyUrl": "https://moosetracker.app/privacy",
   "keywords": [
     "mcp",
