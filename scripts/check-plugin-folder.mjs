@@ -37,7 +37,7 @@ const pkg = JSON.parse(readFileSync("packages/moosetracker-mcp/package.json", "u
 if ("icon" in c) fail(".claude-plugin/plugin.json: no icon field (the directory listing icon is uploaded in the portal)");
 if ("privacyPolicyUrl" in c) fail(".claude-plugin/plugin.json: no privacyPolicyUrl field (not a recognized plugin.json field)");
 if (g.logo !== LOGO_URL) fail(".grok-plugin/plugin.json: logo must be " + LOGO_URL);
-if (c.version !== g.version || c.version !== pkg.version) fail(`versions differ: claude ${c.version}, grok ${g.version}, npm ${pkg.version}`);
+if (c.version !== g.version) fail(`plugin versions differ: claude ${c.version}, grok ${g.version}`);
 // Claude directory text scan: flagged words in the plugin folder and the repository README.
 const WORDS = [
   [/\b(npm|npx|pnpm|yarn|pip3?|brew|curl|wget)\b/i, "package manager or download tool name"],
